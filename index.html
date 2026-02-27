@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlanIt — Smart Task Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="loginPage" class="login-page">
+    <!-- Animated background orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="particles" id="particles"></div>
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="18" rx="3" fill="currentColor" opacity="0.9"/>
+            <rect x="18" y="2" width="12" height="12" rx="3" fill="currentColor" opacity="0.6"/>
+            <rect x="18" y="18" width="12" height="12" rx="3" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="logo-text">Plan<em>It</em></span>
+      </div>
+      <div class="login-heading">
+        <h1>Welcome back</h1>
+        <p>Sign in to your workspace</p>
+      </div>
+      <div id="loginError" class="login-error" style="display:none">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="loginErrorMsg">Invalid credentials</span>
+      </div>
+      <form class="login-form" id="loginForm" onsubmit="return false">
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="loginEmail" class="field-input" placeholder="you@example.com" value="demo@planit.app"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="loginPassword" class="field-input" placeholder="••••••••" value="demo123"/>
+            <button type="button" class="toggle-pw" id="togglePw" onclick="togglePassword()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-hint">Use any email & password (6+ chars) to sign in or auto-register</div>
+        </div>
+        <div class="login-options">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" checked/>
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link" onclick="return false">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn" onclick="handleLogin()">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader" style="display:none">
+            <svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <div class="login-divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button class="social-btn" onclick="handleSocialLogin('Google')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.27 9.76A7.08 7.08 0 0 1 16.42 6.5l2.95-2.94A11.8 11.8 0 0 0 .9 8.27l4.37 3.49z"/><path fill="#34A853" d="M16.04 17.56a7.4 7.4 0 0 1-5.12 1.82 7.08 7.08 0 0 1-5.64-2.82l-4.37 3.38A11.8 11.8 0 0 0 19 20.53l-2.96-2.97z"/><path fill="#4A90D9" d="M19 20.53A11.8 11.8 0 0 0 23.1 12c0-.7-.06-1.38-.18-2.04H10.92v4.51h6.84a5.83 5.83 0 0 1-2.72 3.09L19 20.53z"/><path fill="#FBBC05" d="M5.27 14.56A7.1 7.1 0 0 1 4.88 12c0-.9.16-1.76.39-2.56L.9 5.95A11.83 11.83 0 0 0 0 12c0 1.9.45 3.68 1.24 5.27l4.03-2.71z"/></svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="handleSocialLogin('GitHub')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+            GitHub
+          </button>
+        </div>
+        <p class="signup-text">Don't have an account? <a href="#" onclick="showSignup(); return false">Create one →</a></p>
+      </form>
+    </div>
+  </div>
+  <div id="boardPage" class="board-page" style="display:none">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-icon-sm">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="12" height="18" rx="3" fill="currentColor" opacity="0.9"/>
+              <rect x="18" y="2" width="12" height="12" rx="3" fill="currentColor" opacity="0.6"/>
+              <rect x="18" y="18" width="12" height="12" rx="3" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+          Plan<em>It</em>
+        </div>
+        <div class="separator"></div>
+        <div class="board-name" id="boardName" contenteditable="true" spellcheck="false">My Project Board</div>
+      </div>
+      <div class="header-center">
+        <div class="stats" id="statsBar"></div>
+      </div>
+      <div class="header-right">
+        <button class="btn-add-col" id="addColBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Column
+        </button>
+        <button class="btn-icon" id="clearBtn" title="Reset board">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
+        <div class="user-chip" id="userChip" onclick="toggleUserMenu()">
+          <div class="avatar" id="userAvatar">D</div>
+          <span id="userName">Demo</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="user-menu" id="userMenu" style="display:none">
+            <div class="user-menu-info">
+              <div class="user-menu-avatar" id="menuAvatar">D</div>
+              <div>
+                <div class="user-menu-name" id="menuName">Demo User</div>
+                <div class="user-menu-email" id="menuEmail">demo@planit.app</div>
+              </div>
+            </div>
+            <div class="user-menu-divider"></div>
+            <button onclick="handleLogout()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BOARD -->
+    <main class="board" id="board"></main>
+  </div>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">New Task</h3>
+        <button class="modal-close" onclick="closeModal('modalOverlay')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">Task Title <span style="color:var(--danger)">*</span></label>
+          <input type="text" class="field-input" id="cardTitle" placeholder="What needs to be done?" maxlength="80"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Description</label>
+          <textarea class="field-input field-textarea" id="cardDesc" placeholder="Add details, notes, or context…" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label">Priority</label>
+            <div class="priority-group" id="priorityGroup">
+              <button class="priority-btn" data-p="low">🟢 Low</button>
+              <button class="priority-btn active" data-p="medium">🟡 Medium</button>
+              <button class="priority-btn" data-p="high">🔴 High</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Due Date</label>
+            <input type="date" class="field-input" id="cardDue"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Tag</label>
+          <input type="text" class="field-input" id="cardTag" placeholder="e.g. Design, Bug, Feature…" maxlength="20"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modalOverlay')">Cancel</button>
+        <button class="btn-primary" id="modalSave">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Save Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Delete</h3>
+        <button class="modal-close" onclick="closeModal('confirmOverlay')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMsg" class="confirm-msg"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('confirmOverlay')">Cancel</button>
+        <button class="btn-danger" id="confirmYes">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
